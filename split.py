@@ -49,7 +49,7 @@ def parse_account(domain, tmp_config, account, aliases, args):
         config.pop('spam')
 
     if 'aliases' in config:
-        for alias in config['aliases']:
+        for alias in config['aliases'] or []:
             if alias not in aliases:
                 aliases[alias] = [email]
 

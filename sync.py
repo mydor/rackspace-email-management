@@ -86,7 +86,7 @@ def _init_accounts(domain, data, api):
         if 'aliases' not in _acct_data:
             continue
 
-        for _alias in _acct_data['aliases']:
+        for _alias in _acct_data['aliases'] or []:
             alias = _alias.replace(f'@{domain}', '')
             alias_lc = alias.lower()
             if alias not in aliases:
@@ -157,7 +157,7 @@ def store_spam(_type, account, data):
 
     store(_type, account, data, SYNC_DIR, debug=DEBUG)
 
-def process_spam(api, data: dict, name: str =None):
+def process_spam(api, data: dict, name: str | None = None):
     account = f'{"" if name is None else f"{name}"}@{api.domain}'
 
     print(f'- Spam {account}')
