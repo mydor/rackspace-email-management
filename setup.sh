@@ -3,7 +3,7 @@
 
 ARGS=""
 CACHE=".setup.cache"
-DEFAULT_DIR="env"
+DEFAULT_DIR=".venv"
 DEFAULT_PROMPT="dev"
 PROG="$0"
 REQ=""
